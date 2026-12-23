@@ -1,0 +1,303 @@
+/* =========================================
+   BUILDTRACK - MODERN SAP FIORI DESIGN
+   Supports SAP Horizon Light and Dark
+========================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "72", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* =========================================
+   APPLICATION BACKGROUND
+========================================= */
+
+.sapMPage,
+.sapMPageBgStandard {
+    background: var(--sapBackgroundColor) !important;
+}
+
+.btDashboard {
+    background: var(--sapBackgroundColor);
+    min-height: 100%;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.sapMTitle {
+    font-family: "72", "Segoe UI", Arial, sans-serif;
+    color: var(--sapTextColor);
+    font-weight: 600;
+}
+
+.btContent .sapMTitle {
+    letter-spacing: -0.2px;
+}
+
+.btContent .sapMLabel {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--sapContent_LabelColor);
+}
+
+.btContent .sapMText {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--sapTextColor);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.btSidebar,
+.buildtrackSidebar {
+    background: var(--sapGroup_ContentBackground);
+    border-right: 1px solid var(--sapGroup_ContentBorderColor);
+    padding: 20px 12px;
+    box-sizing: border-box;
+}
+
+.btSidebar .sapMTitle {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.btSidebar .sapMText {
+    font-size: 0.75rem;
+    color: var(--sapContent_LabelColor);
+}
+
+.btSidebar .sapMBtn {
+    margin: 3px 0;
+}
+
+.btSidebar .sapMBtnInner {
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    min-height: 2.5rem;
+}
+
+.btSidebar .sapMBtnContent {
+    font-size: 0.8125rem;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.btContent,
+.buildtrackContent {
+    padding: 24px 28px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.btPanel {
+    background: var(--sapGroup_ContentBackground);
+    border: 1px solid var(--sapGroup_ContentBorderColor);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.btPanel .sapMPanelContent {
+    padding: 24px;
+}
+
+.btPanel .sapMPanelHdr {
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--sapGroup_ContentBackground);
+    color: var(--sapTextColor);
+    border-bottom: 1px solid var(--sapGroup_ContentBorderColor);
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.btContent .sapMInputBase,
+.btContent .sapMSlt,
+.btContent .sapMTextArea {
+    margin-bottom: 12px;
+}
+
+.btContent .sapMInputBaseContentWrapper {
+    border-radius: 7px;
+}
+
+.btContent .sapMSlt {
+    border-radius: 7px;
+}
+
+.btContent .sapMInputBaseInner {
+    font-size: 0.875rem;
+}
+
+.btContent .sapMTextAreaInner {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.btContent .sapMLabel {
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.sapMBtnEmphasized {
+    border-radius: 7px !important;
+}
+
+.btContent .sapMBtnInner {
+    font-weight: 600;
+}
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.buildtrackCard {
+    background: var(--sapGroup_ContentBackground);
+    border: 1px solid var(--sapGroup_ContentBorderColor);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.buildtrackCardTitle {
+    font-size: 0.8125rem;
+    color: var(--sapContent_LabelColor);
+    margin-bottom: 8px;
+}
+
+.buildtrackCardValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sapTextColor);
+}
+
+/* =========================================
+   PROJECT LIST
+========================================= */
+
+.sapMListTbl {
+    background: var(--sapGroup_ContentBackground);
+}
+
+.sapMListTblHeaderCell {
+    background: var(--sapList_HeaderBackground);
+}
+
+.sapMListTblCell {
+    font-size: 0.875rem;
+}
+
+.sapMLIB {
+    transition: background-color 0.15s ease;
+}
+
+/* =========================================
+   DOCUMENT UPLOAD AREA
+========================================= */
+
+.btUploadArea {
+    background: var(--sapGroup_ContentBackground);
+    border: 2px dashed var(--sapContent_ForegroundBorderColor);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 12px;
+}
+
+.btUploadTitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--sapTextColor);
+}
+
+.btUploadDescription {
+    font-size: 0.8125rem;
+    color: var(--sapContent_LabelColor);
+}
+
+/* =========================================
+   AI ASSISTANT
+========================================= */
+
+.buildtrackAI {
+    background: var(--sapGroup_ContentBackground);
+    border: 1px solid var(--sapGroup_ContentBorderColor);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.buildtrackStatus {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   LOGIN SCREEN
+========================================= */
+
+.btLoginLayout {
+    padding: 32px 16px;
+    box-sizing: border-box;
+}
+
+.btLoginCard {
+    background: var(--sapGroup_ContentBackground);
+    border: 1px solid var(--sapGroup_ContentBorderColor);
+    border-radius: 14px;
+    padding: 28px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.btLoginCard .sapMTitle {
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .btContent,
+    .buildtrackContent {
+        padding: 14px;
+    }
+
+    .btSidebar {
+        padding: 12px 6px;
+    }
+
+    .btPanel .sapMPanelContent {
+        padding: 14px;
+    }
+
+    .buildtrackCard {
+        padding: 14px;
+        margin: 6px 0;
+    }
+
+    .buildtrackCardValue {
+        font-size: 1.25rem;
+    }
+
+    .btLoginCard {
+        padding: 20px;
+    }
+}

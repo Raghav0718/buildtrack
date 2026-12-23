@@ -1,0 +1,245 @@
+<mvc:View
+    controllerName="buildtrack.controller.ProjectDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page
+        title="Project Details"
+        showNavButton="true"
+        navButtonPress=".onBack">
+
+        <headerContent>
+            <Button
+                text="Edit Project"
+                icon="sap-icon://edit"
+                visible="{details>/canEdit}"
+                enabled="{= !${details>/editMode} }"
+                press=".onEdit"/>
+
+            <Button
+                text="Save Changes"
+                type="Emphasized"
+                visible="{details>/editMode}"
+                press=".onSave"/>
+
+            <Button
+                text="Cancel"
+                visible="{details>/editMode}"
+                press=".onCancel"/>
+        </headerContent>
+
+        <content>
+            <VBox
+                width="100%"
+                class="btContent">
+
+                <Title
+                    text="{details>/project/projectName}"
+                    level="H2"/>
+
+                <ObjectStatus
+                    text="{details>/project/status}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- PROJECT INFORMATION -->
+
+                <Panel
+                    headerText="Project Information"
+                    class="btPanel">
+
+                    <content>
+                        <VBox width="100%">
+
+                            <Label text="Project Name"/>
+                            <Input
+                                value="{details>/project/projectName}"
+                                editable="{details>/editMode}"/>
+
+                            <Label text="Description"/>
+                            <TextArea
+                                value="{details>/project/projectDescription}"
+                                editable="{details>/editMode}"
+                                rows="3"/>
+
+                            <Label text="Location"/>
+                            <Input
+                                value="{details>/project/location}"
+                                editable="{details>/editMode}"/>
+
+                            <Label text="Building Type"/>
+                            <Input
+                                value="{details>/project/buildingType}"
+                                editable="{details>/editMode}"/>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- CONSTRUCTION DETAILS -->
+
+                <Panel
+                    headerText="Construction Details"
+                    class="btPanel">
+
+                    <content>
+                        <VBox width="100%">
+
+                            <Label text="Building Area (Sq. Ft.)"/>
+                            <Input
+                                value="{details>/project/areaSqFt}"
+                                type="Number"
+                                editable="{details>/editMode}"/>
+
+                            <Label text="Number of Floors"/>
+                            <Input
+                                value="{details>/project/numberOfFloors}"
+                                type="Number"
+                                editable="{details>/editMode}"/>
+
+                            <Label text="Construction Quality"/>
+                            <Input
+                                value="{details>/project/constructionQuality}"
+                                editable="{details>/editMode}"/>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- BUDGET AND TIMELINE -->
+
+                <Panel
+                    headerText="Budget and Timeline"
+                    class="btPanel">
+
+                    <content>
+                        <VBox width="100%">
+
+                            <Label text="Estimated Budget (INR)"/>
+                            <Input
+                                value="{details>/project/estimatedBudget}"
+                                type="Number"
+                                editable="{details>/editMode}"/>
+
+                            <Label text="Start Date"/>
+                            <DatePicker
+                                value="{details>/project/startDate}"
+                                valueFormat="yyyy-MM-dd"
+                                displayFormat="dd-MM-yyyy"
+                                editable="{details>/editMode}"/>
+
+                            <Label text="Expected Completion Date"/>
+                            <DatePicker
+                                value="{details>/project/expectedEndDate}"
+                                valueFormat="yyyy-MM-dd"
+                                displayFormat="dd-MM-yyyy"
+                                editable="{details>/editMode}"/>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- ASSIGNED STAFF -->
+
+                <Panel
+                    headerText="Assigned Staff"
+                    class="btPanel">
+
+                    <content>
+                        <List
+                            items="{details>/staff}"
+                            noDataText="No Staff assigned">
+
+                            <StandardListItem
+                                title="{details>staffEmail}"
+                                description="{details>status}"
+                                icon="sap-icon://employee"/>
+
+                        </List>
+                    </content>
+                </Panel>
+
+                <!-- PLANNED MATERIALS -->
+
+                <Panel
+                    headerText="Planned Materials and Costs"
+                    class="btPanel">
+
+                    <content>
+                        <Table
+                            items="{details>/materials}"
+                            noDataText="No material estimates saved yet">
+
+                            <columns>
+                                <Column>
+                                    <Text text="Material"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Quantity"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Unit"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Estimated Cost"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{details>materialName}"/>
+                                        <Text text="{details>estimatedQuantity}"/>
+                                        <Text text="{details>unit}"/>
+                                        <Text text="{details>estimatedCost}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+                    </content>
+                </Panel>
+
+                <!-- CONSTRUCTION DOCUMENTS -->
+
+                <Panel
+                    headerText="Construction Plans and Documents"
+                    class="btPanel">
+
+                    <content>
+                        <VBox width="100%">
+
+                            <Text
+                                text="View construction plans, drawings and project documents."
+                                class="sapUiSmallMarginBottom"/>
+
+                            <Button
+                                text="Open Construction Documents"
+                                icon="sap-icon://document-text"
+                                type="Emphasized"
+                                press=".onOpenDocuments"
+                                class="sapUiSmallMarginBottom"/>
+
+                            <List
+                                items="{details>/documents}"
+                                noDataText="No construction documents uploaded yet">
+
+                                <StandardListItem
+                                    title="{details>documentName}"
+                                    description="{details>fileName}"
+                                    icon="sap-icon://document-text"/>
+
+                            </List>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

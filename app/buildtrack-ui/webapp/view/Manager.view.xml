@@ -1,0 +1,535 @@
+<mvc:View
+    controllerName="buildtrack.controller.Manager"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    displayBlock="true">
+
+    <Page
+        title="BuildTrack | Manager Dashboard"
+        backgroundDesign="Standard">
+
+        <content>
+            <HBox
+                width="100%"
+                fitContainer="true"
+                class="btDashboard">
+
+                <!-- LEFT NAVIGATION -->
+
+                <VBox
+                    width="220px"
+                    class="btSidebar">
+
+                    <Title
+                        text="BuildTrack"
+                        level="H3"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Text
+                        text="Manager Workspace"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Button
+                        text="Create Project"
+                        icon="sap-icon://add"
+                        press=".onCreateProject"
+                        width="100%"/>
+
+                    <Button
+                        text="All Projects"
+                        icon="sap-icon://folder"
+                        press=".onAllProjects"
+                        width="100%"/>
+
+                    <Button
+                        text="Budget and Costs"
+                        icon="sap-icon://money-bills"
+                        press=".onBudget"
+                        width="100%"/>
+
+                    <Button
+                        text="Bill Approvals"
+                        icon="sap-icon://accept"
+                        press=".onApprovals"
+                        width="100%"/>
+
+                    <Button
+                        text="Project Progress"
+                        icon="sap-icon://activity-items"
+                        press=".onProgress"
+                        width="100%"/>
+
+                    <Button
+                        text="AI Assistant"
+                        icon="sap-icon://discussion"
+                        press=".onAI"
+                        width="100%"/>
+
+                </VBox>
+
+                <!-- MAIN CONTENT -->
+
+                <ScrollContainer
+                    width="100%"
+                    height="100%"
+                    vertical="true">
+
+                    <layoutData>
+                        <FlexItemData
+                            growFactor="1"
+                            shrinkFactor="1"
+                            baseSize="0%"/>
+                    </layoutData>
+
+                    <VBox
+                        width="100%"
+                        class="btContent">
+
+                        <!-- CREATE PROJECT -->
+
+                        <Panel
+                            id="createPanel"
+                            headerText="Create New Construction Project"
+                            visible="true"
+                            expandable="false"
+                            class="btPanel">
+
+                            <content>
+                                <VBox width="100%">
+
+                                    <!-- BASIC INFORMATION -->
+
+                                    <Title
+                                        text="Basic Project Information"
+                                        level="H4"
+                                        class="sapUiSmallMarginBottom"/>
+
+                                    <Label
+                                        text="Project Name"
+                                        required="true"/>
+
+                                    <Input
+                                        id="projectName"
+                                        width="100%"
+                                        placeholder="Enter project name"/>
+
+                                    <Label text="Project Description"/>
+
+                                    <TextArea
+                                        id="projectDescription"
+                                        width="100%"
+                                        rows="2"
+                                        placeholder="Enter project description"/>
+
+                                    <!-- CONSTRUCTION DETAILS -->
+
+                                    <Title
+                                        text="Construction Details"
+                                        level="H4"
+                                        class="sapUiMediumMarginTop"/>
+
+                                    <Label
+                                        text="Project Location"
+                                        required="true"/>
+
+                                    <Input
+                                        id="projectLocation"
+                                        width="100%"
+                                        placeholder="Enter construction location"/>
+
+                                    <Label
+                                        text="Building Area (Sq. Ft.)"
+                                        required="true"/>
+
+                                    <Input
+                                        id="projectArea"
+                                        width="100%"
+                                        type="Number"
+                                        placeholder="Example: 5000"/>
+
+                                    <Label text="Building Type"/>
+
+                                    <Select
+                                        id="buildingType"
+                                        width="100%">
+
+                                        <items>
+                                            <core:Item
+                                                key="Residential"
+                                                text="Residential"/>
+
+                                            <core:Item
+                                                key="Commercial"
+                                                text="Commercial"/>
+
+                                            <core:Item
+                                                key="Industrial"
+                                                text="Industrial"/>
+
+                                            <core:Item
+                                                key="Other"
+                                                text="Other"/>
+                                        </items>
+                                    </Select>
+
+                                    <Label
+                                        text="Number of Floors"
+                                        required="true"/>
+
+                                    <Select
+                                        id="buildingFloors"
+                                        width="100%">
+
+                                        <items>
+                                            <core:Item
+                                                key="G"
+                                                text="Ground Floor Only"/>
+
+                                            <core:Item
+                                                key="G+1"
+                                                text="Ground + 1 Floor"/>
+
+                                            <core:Item
+                                                key="G+2"
+                                                text="Ground + 2 Floors"/>
+
+                                            <core:Item
+                                                key="G+3"
+                                                text="Ground + 3 Floors"/>
+
+                                            <core:Item
+                                                key="G+4"
+                                                text="Ground + 4 Floors"/>
+
+                                            <core:Item
+                                                key="G+5"
+                                                text="Ground + 5 Floors"/>
+                                        </items>
+                                    </Select>
+
+                                    <Label text="Construction Quality"/>
+
+                                    <Select
+                                        id="constructionQuality"
+                                        width="100%">
+
+                                        <items>
+                                            <core:Item
+                                                key="Standard"
+                                                text="Standard"/>
+
+                                            <core:Item
+                                                key="Premium"
+                                                text="Premium"/>
+
+                                            <core:Item
+                                                key="Luxury"
+                                                text="Luxury"/>
+                                        </items>
+                                    </Select>
+
+                                    <!-- BUDGET -->
+
+                                    <Title
+                                        text="Planning and Budget"
+                                        level="H4"
+                                        class="sapUiMediumMarginTop"/>
+
+                                    <Label
+                                        text="Estimated Project Budget (INR)"
+                                        required="true"/>
+
+                                    <Input
+                                        id="projectBudget"
+                                        width="100%"
+                                        type="Number"
+                                        placeholder="Example: 4850000"/>
+
+                                    <Label text="Planned Materials"/>
+
+                                    <TextArea
+                                        id="projectMaterials"
+                                        width="100%"
+                                        rows="3"
+                                        placeholder="Example: Cement 2000 bags, Steel 15 tonnes"/>
+
+                                    <Text
+                                        text="Detailed material quantities and costs will be managed in the Budget and Costs section."
+                                        class="sapUiTinyMarginBottom"/>
+
+                                    <Label text="Project Start Date"/>
+
+                                    <DatePicker
+                                        id="startDate"
+                                        width="100%"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="dd-MM-yyyy"/>
+
+                                    <Label text="Expected Completion Date"/>
+
+                                    <DatePicker
+                                        id="endDate"
+                                        width="100%"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="dd-MM-yyyy"/>
+
+                                    <!-- STAFF ASSIGNMENT -->
+
+                                    <Title
+                                        text="Staff Assignment"
+                                        level="H4"
+                                        class="sapUiMediumMarginTop"/>
+
+                                    <Text
+                                        text="Only assigned Staff members can access this construction project."
+                                        class="sapUiSmallMarginBottom"/>
+
+                                    <Label
+                                        text="Assigned Staff Email Addresses"
+                                        required="true"/>
+
+                                    <TextArea
+                                        id="staffEmails"
+                                        width="100%"
+                                        rows="3"
+                                        placeholder="staff1@example.com, staff2@example.com"/>
+
+                                    <Text
+                                        text="Enter multiple email addresses separated by commas."
+                                        class="sapUiTinyMarginBottom"/>
+
+                                    <!-- CONSTRUCTION DOCUMENT UPLOAD -->
+
+                                    <Title
+                                        text="Construction Plan Documents"
+                                        level="H4"
+                                        class="sapUiMediumMarginTop"/>
+
+                                    <Panel
+                                        headerText="Upload Construction Plan"
+                                        class="btPanel">
+
+                                        <content>
+                                            <VBox
+                                                width="100%"
+                                                class="btUploadArea">
+
+                                                <Title
+                                                    text="Construction Drawings and Plans"
+                                                    level="H5"/>
+
+                                                <Text
+                                                    text="Select a PDF, JPG or PNG file. Maximum size: 10 MB."
+                                                    class="sapUiSmallMarginBottom"/>
+
+                                                <unified:FileUploader
+                                                    id="projectPlanUploader"
+                                                    width="100%"
+                                                    fileType="pdf,jpg,jpeg,png"
+                                                    mimeType="application/pdf,image/jpeg,image/png"
+                                                    maximumFileSize="10"
+                                                    change=".onProjectPlanSelected"/>
+
+                                                <Text
+                                                    id="projectPlanFileName"
+                                                    text="No document selected"
+                                                    class="sapUiSmallMarginTop"/>
+
+                                                <MessageStrip
+                                                    text="The selected document will be uploaded after the project is created."
+                                                    type="Information"
+                                                    showIcon="true"
+                                                    class="sapUiSmallMarginTop"/>
+
+                                            </VBox>
+                                        </content>
+                                    </Panel>
+
+                                    <!-- SAVE PROJECT -->
+
+                                    <HBox
+                                        justifyContent="End"
+                                        class="sapUiMediumMarginTop">
+
+                                        <Button
+                                            text="Create Project"
+                                            icon="sap-icon://save"
+                                            type="Emphasized"
+                                            press=".onSaveProject"/>
+                                    </HBox>
+
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- LEGACY PROJECTS PANEL -->
+
+                        <Panel
+                            id="projectsPanel"
+                            headerText="All Construction Projects"
+                            visible="false"
+                            class="btPanel">
+
+                            <content>
+                                <VBox width="100%">
+
+                                    <Title
+                                        text="Project Overview"
+                                        level="H4"/>
+
+                                    <Text
+                                        text="View construction projects, assigned Staff and project status."/>
+
+                                    <Table
+                                        id="projectsTable"
+                                        width="100%"
+                                        class="sapUiMediumMarginTop">
+
+                                        <columns>
+                                            <Column>
+                                                <Text text="Project Name"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Location"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Budget"/>
+                                            </Column>
+
+                                            <Column>
+                                                <Text text="Status"/>
+                                            </Column>
+                                        </columns>
+
+                                    </Table>
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- BUDGET -->
+
+                        <Panel
+                            id="budgetPanel"
+                            headerText="Budget and Material Planning"
+                            visible="false"
+                            class="btPanel">
+
+                            <content>
+                                <VBox width="100%">
+
+                                    <Title
+                                        text="Construction Cost Estimation"
+                                        level="H4"/>
+
+                                    <Text
+                                        text="Manage planned cement, steel, sand, labour and equipment costs."/>
+
+                                    <Text
+                                        text="Compare estimated costs with Manager-approved actual expenses."
+                                        class="sapUiSmallMarginTop"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- APPROVALS -->
+
+                        <Panel
+                            id="approvalsPanel"
+                            headerText="Pending Bill and Progress Approvals"
+                            visible="false"
+                            class="btPanel">
+
+                            <content>
+                                <VBox width="100%">
+
+                                    <Title
+                                        text="Staff Submissions"
+                                        level="H4"/>
+
+                                    <Text
+                                        text="Review uploaded bills, material usage and construction progress."/>
+
+                                    <Text
+                                        text="Approve, reject or request corrections after verification."
+                                        class="sapUiSmallMarginTop"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- PROGRESS -->
+
+                        <Panel
+                            id="progressPanel"
+                            headerText="Construction Progress Monitoring"
+                            visible="false"
+                            class="btPanel">
+
+                            <content>
+                                <VBox width="100%">
+
+                                    <Title
+                                        text="Verified Construction Progress"
+                                        level="H4"/>
+
+                                    <Text
+                                        text="Track planned work against Manager-approved completed quantities."/>
+
+                                    <Text
+                                        text="Overall completion percentage will be calculated automatically."
+                                        class="sapUiSmallMarginTop"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- AI ASSISTANT -->
+
+                        <Panel
+                            id="aiPanel"
+                            headerText="BuildTrack AI Assistant"
+                            visible="false"
+                            class="btPanel">
+
+                            <content>
+                                <VBox
+                                    width="100%"
+                                    class="buildtrackAI">
+
+                                    <Title
+                                        text="AI Project Insights"
+                                        level="H4"/>
+
+                                    <Text
+                                        text="Ask questions about construction costs, progress and material consumption."
+                                        class="sapUiSmallMarginBottom"/>
+
+                                    <Label text="Ask BuildTrack AI"/>
+
+                                    <Input
+                                        id="aiQuestion"
+                                        width="100%"
+                                        placeholder="Example: Is this project over budget?"/>
+
+                                    <Button
+                                        text="Ask AI"
+                                        icon="sap-icon://discussion"
+                                        type="Emphasized"
+                                        class="sapUiSmallMarginTop"
+                                        enabled="false"/>
+
+                                    <Text
+                                        text="AI integration will be enabled after the project data and backend calculations are connected."
+                                        class="sapUiSmallMarginTop"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                    </VBox>
+                </ScrollContainer>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>

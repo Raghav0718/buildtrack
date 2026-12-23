@@ -1,0 +1,78 @@
+<mvc:View
+    controllerName="buildtrack.controller.AllProjects"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page
+        title="All Construction Projects"
+        showNavButton="true"
+        navButtonPress=".onBack">
+
+        <content>
+            <VBox class="btContent" width="100%">
+
+                <Title
+                    text="All Projects"
+                    level="H2"/>
+
+                <Text
+                    text="Select a project to view its complete details."
+                    class="sapUiSmallMarginBottom"/>
+
+                <Panel
+                    headerText="Construction Projects"
+                    class="btPanel">
+
+                    <content>
+
+                        <Table
+                            id="allProjectsTable"
+                            width="100%"
+                            items="{projects>/projects}"
+                            mode="SingleSelectMaster"
+                            selectionChange=".onProjectSelect"
+                            noDataText="No projects found">
+
+                            <columns>
+                                <Column>
+                                    <Text text="Project Name"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Location"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Estimated Budget"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Status"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem type="Active">
+                                    <cells>
+                                        <Text text="{projects>projectName}"/>
+                                        <Text text="{projects>location}"/>
+                                        <ObjectNumber
+                                            number="{projects>estimatedBudget}"
+                                            unit="INR"/>
+                                        <ObjectStatus
+                                            text="{projects>status}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

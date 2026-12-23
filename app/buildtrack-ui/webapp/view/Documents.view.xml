@@ -1,0 +1,152 @@
+<mvc:View
+    controllerName="buildtrack.controller.Documents"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:unified="sap.ui.unified"
+    displayBlock="true">
+
+    <Page
+        title="Construction Documents"
+        showNavButton="true"
+        navButtonPress=".onBack">
+
+        <content>
+            <VBox
+                width="100%"
+                class="btContent">
+
+                <Title
+                    text="Construction Plans &amp; Documents"
+                    level="H2"/>
+
+                <Text
+                    text="Manage construction plans, building drawings and project documents."
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- SELECTED PROJECT -->
+
+                <Panel
+                    headerText="Selected Project"
+                    class="btPanel">
+
+                    <content>
+                        <VBox>
+                            <Title
+                                text="{documents>/projectName}"
+                                level="H4"/>
+
+                            <Text
+                                text="{documents>/location}"/>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- DOCUMENT UPLOAD -->
+
+                <Panel
+                    headerText="Upload Construction Documents"
+                    visible="{documents>/canEdit}"
+                    class="btPanel">
+
+                    <content>
+                        <VBox class="btUploadArea">
+
+                            <Title
+                                text="Upload PDF or Building Drawing"
+                                level="H4"
+                                class="btUploadTitle"/>
+
+                            <Text
+                                text="Supported formats: PDF, JPG and PNG. Maximum file size: 10 MB."
+                                class="sapUiSmallMarginBottom"/>
+
+                            <unified:FileUploader
+                                id="documentUploader"
+                                width="100%"
+                                fileType="pdf,jpg,jpeg,png"
+                                mimeType="application/pdf,image/jpeg,image/png"
+                                maximumFileSize="10"
+                                sameFilenameAllowed="true"
+                                change=".onFileSelected"/>
+
+                            <Text
+                                id="selectedFileText"
+                                text="No file selected"
+                                class="sapUiSmallMarginTop"/>
+
+                            <Button
+                                id="uploadButton"
+                                text="Upload Document"
+                                icon="sap-icon://upload"
+                                type="Emphasized"
+                                enabled="false"
+                                press=".onUpload"
+                                class="sapUiMediumMarginTop"/>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- SAVED DOCUMENTS -->
+
+                <Panel
+                    headerText="Project Documents"
+                    class="btPanel">
+
+                    <content>
+
+                        <List
+                            id="documentsList"
+                            items="{documents>/files}"
+                            noDataText="No documents uploaded yet">
+
+                            <CustomListItem>
+                                <HBox
+                                    alignItems="Center"
+                                    justifyContent="SpaceBetween"
+                                    width="100%"
+                                    class="sapUiSmallMargin">
+
+                                    <VBox>
+                                        <Title
+                                            text="{documents>documentName}"
+                                            level="H5"/>
+
+                                        <Text
+                                            text="{documents>fileName}"/>
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button
+                                            text="View"
+                                            icon="sap-icon://display"
+                                            type="Transparent"
+                                            press=".onViewDocument"/>
+
+                                        <Button
+                                            text="Download"
+                                            icon="sap-icon://download"
+                                            type="Transparent"
+                                            press=".onDownloadDocument"/>
+
+                                        <Button
+                                            text="Delete"
+                                            icon="sap-icon://delete"
+                                            type="Transparent"
+                                            visible="{documents>/canEdit}"
+                                            press=".onDeleteDocument"/>
+                                    </HBox>
+
+                                </HBox>
+                            </CustomListItem>
+
+                        </List>
+
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

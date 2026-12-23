@@ -1,0 +1,53 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page title="BuildTrack | Staff Dashboard">
+
+        <content>
+
+            <VBox class="btContent">
+
+                <Title
+                    text="Staff Workspace"
+                    level="H3"/>
+
+                <Text
+                    text="View your assigned construction projects."
+                    class="sapUiSmallMarginBottom"/>
+
+                <Panel headerText="My Assigned Projects">
+                    <content>
+                        <Text
+                            text="Your assigned projects will appear here after backend integration."/>
+                    </content>
+                </Panel>
+
+                <Panel
+                    headerText="Material Usage and Expenses"
+                    class="sapUiMediumMarginTop">
+
+                    <content>
+                        <Text
+                            text="Report material usage and actual project expenses here."/>
+                    </content>
+                </Panel>
+
+                <Panel
+                    headerText="Bill Submissions"
+                    class="sapUiMediumMarginTop">
+
+                    <content>
+                        <Text
+                            text="Upload bills for manager review after backend integration."/>
+                    </content>
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

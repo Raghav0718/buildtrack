@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>BuildTrack | Sign In</title>
+
+    <script
+        id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m"
+        data-sap-ui-async="true"
+        data-sap-ui-resourceroots='{"buildtrack":"./"}'>
+    </script>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .btLoginPage.sapMPage {
+            background: var(--sapBackgroundColor);
+        }
+
+        .btLoginPage .sapMPageHeader {
+            background: var(--sapBackgroundColor);
+            box-shadow: none;
+            border: none;
+        }
+
+        .btLoginPage .sapMPageHeader .sapMTitle {
+            font-weight: 700;
+        }
+
+        .btLoginShell {
+            box-sizing: border-box;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: clamp(24px, 5vw, 80px);
+            width: 100%;
+            min-height: calc(100vh - 56px);
+            padding: clamp(16px, 3vw, 36px);
+            color: var(--sapTextColor);
+        }
+
+        .btLoginHero {
+            position: relative;
+            flex: 1 1 52%;
+            min-height: 550px;
+            max-width: 760px;
+            border-radius: 26px;
+            overflow: hidden;
+            background: #25364b;
+        }
+
+        .btLoginHero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: absolute;
+            inset: 0;
+        }
+
+        .btLoginHero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(8, 18, 32, 0.82),
+                transparent 45%
+            );
+        }
+
+        .btHeroCaption {
+            position: absolute;
+            z-index: 1;
+            left: 36px;
+            right: 36px;
+            bottom: 35px;
+            color: #fff;
+        }
+
+        .btHeroCaption h2 {
+            font-size: clamp(24px, 2.5vw, 36px);
+            line-height: 1.2;
+            margin: 0 0 10px;
+            font-weight: 700;
+        }
+
+        .btHeroCaption p {
+            margin: 0;
+            font-size: 16px;
+            color: #e5eaf1;
+        }
+
+        .btLoginRight {
+            flex: 1 1 48%;
+            max-width: 590px;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btLoginForm {
+            width: 100%;
+            max-width: 470px;
+            padding: 20px 0;
+        }
+
+        .btBrand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 52px;
+        }
+
+        .btBrandIcon {
+            font-size: 38px;
+            color: var(--sapBrandColor);
+        }
+
+        .btBrandName {
+            font-size: 31px;
+            font-weight: 750;
+            letter-spacing: -1px;
+        }
+
+        .btLoginHeading {
+            font-size: clamp(27px, 3vw, 40px);
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .btLoginSubtitle {
+            color: var(--sapContent_LabelColor);
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 38px;
+        }
+
+        .btFieldLabel {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 18px 0 8px;
+        }
+
+        .btLoginForm .sapMInputBase {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btLoginForm .sapMInputBaseContentWrapper {
+            border-radius: 9px;
+            min-height: 44px;
+        }
+
+        .btLoginForm .sapMInputBaseInner {
+            height: 44px;
+            font-size: 14px;
+        }
+
+        .btLoginForm .sapMBtnEmphasized {
+            border-radius: 9px !important;
+        }
+
+        .btLoginForm .sapMBtn {
+            margin-top: 22px;
+        }
+
+        .btLoginForm .sapMBtnInner {
+            height: 46px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .btLoginHelper {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: var(--sapContent_LabelColor);
+        }
+
+        @media (max-width: 800px) {
+            .btLoginShell {
+                flex-direction: column;
+                min-height: auto;
+                gap: 20px;
+            }
+
+            .btLoginHero {
+                flex: none;
+                min-height: 230px;
+                max-width: none;
+            }
+
+            .btHeroCaption {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .btLoginRight {
+                max-width: none;
+                width: 100%;
+            }
+
+            .btLoginForm {
+                max-width: 470px;
+                padding: 16px 0 30px;
+            }
+
+            .btBrand {
+                margin-bottom: 28px;
+            }
+        }
+    </style>
+
+    <script>
+        sap.ui.require([
+            "sap/ui/core/Core",
+            "sap/ui/core/mvc/XMLView",
+            "sap/m/App",
+            "sap/m/Page",
+            "sap/m/Input",
+            "sap/m/Button",
+            "sap/m/MessageToast",
+            "sap/m/MessageBox"
+        ], function (
+            Core,
+            XMLView,
+            App,
+            Page,
+            Input,
+            Button,
+            MessageToast,
+            MessageBox
+        ) {
+            "use strict";
+
+            Core.attachInit(function () {
+
+                var oApp = new App("buildtrackApp");
+
+                window.buildtrackSession = null;
+
+                var bDarkMode = false;
+                var aThemeButtons = [];
+
+                // LIGHT / DARK MODE
+
+                function updateThemeButtons() {
+                    aThemeButtons.forEach(function (oButton) {
+                        if (!oButton.bIsDestroyed) {
+                            oButton.setText(
+                                bDarkMode ? "Light mode" : "Dark mode"
+                            );
+
+                            oButton.setIcon(
+                                bDarkMode
+                                    ? "sap-icon://lightbulb"
+                                    : "sap-icon://lateness"
+                            );
+                        }
+                    });
+                }
+
+                function toggleTheme() {
+                    bDarkMode = !bDarkMode;
+
+                    Core.applyTheme(
+                        bDarkMode
+                            ? "sap_horizon_dark"
+                            : "sap_horizon"
+                    );
+
+                    updateThemeButtons();
+                }
+
+                function createThemeButton() {
+                    var oButton = new Button({
+                        text: "Dark mode",
+                        icon: "sap-icon://lateness",
+                        type: "Transparent",
+                        press: toggleTheme
+                    });
+
+                    aThemeButtons.push(oButton);
+                    return oButton;
+                }
+
+                // LOGIN FIELDS
+
+                var oEmail = new Input({
+                    placeholder: "Enter your work email",
+                    type: "Email",
+                    width: "100%"
+                });
+
+                var oPassword = new Input({
+                    placeholder: "Enter your password",
+                    type: "Password",
+                    width: "100%"
+                });
+
+                // LOGOUT
+
+                function logout() {
+                    window.buildtrackSession = null;
+                    oEmail.setValue("");
+                    oPassword.setValue("");
+                    oApp.to("loginPage");
+                    MessageToast.show("Logged out");
+                }
+
+                // DASHBOARD
+
+                function openDashboard(sRole) {
+                    var sView = sRole === "Manager"
+                        ? "buildtrack.view.Manager"
+                        : "buildtrack.view.Staff";
+
+                    XMLView.create({
+                        viewName: sView
+                    }).then(function (oView) {
+
+                        var oPage = oView.getContent()[0];
+
+                        oPage.setShowNavButton(true);
+                        oPage.attachNavButtonPress(logout);
+                        oPage.addHeaderContent(createThemeButton());
+
+                        oApp.addPage(oPage);
+                        oApp.to(oPage);
+
+                    }).catch(function (oError) {
+                        console.error(oError);
+                        MessageBox.error(
+                            "Unable to open dashboard: " +
+                            oError.message
+                        );
+                    });
+                }
+
+                // LOCAL CAP LOGIN
+
+                async function login() {
+                    var sEmail = oEmail.getValue()
+                        .trim().toLowerCase();
+
+                    var sPassword = oPassword.getValue();
+
+                    if (!sEmail || !sPassword) {
+                        MessageToast.show(
+                            "Enter email and password."
+                        );
+                        return;
+                    }
+
+                    var sAuthorization = "Basic " +
+                        btoa(sEmail + ":" + sPassword);
+
+                    try {
+                        var oResponse = await fetch(
+                            "/buildtrack/Projects",
+                            {
+                                method: "GET",
+                                headers: {
+                                    "Authorization": sAuthorization,
+                                    "Accept": "application/json"
+                                },
+                                credentials: "same-origin"
+                            }
+                        );
+
+                        if (oResponse.status === 401) {
+                            MessageBox.error(
+                                "Invalid email or password."
+                            );
+                            return;
+                        }
+
+                        if (oResponse.status === 403) {
+                            MessageBox.error(
+                                "Access denied. Contact your Manager."
+                            );
+                            return;
+                        }
+
+                        if (!oResponse.ok) {
+                            throw new Error(
+                                "Login failed: " + oResponse.status
+                            );
+                        }
+
+                        var sRole =
+                            sEmail === "manager@example.com"
+                                ? "Manager"
+                                : "Staff";
+
+                        window.buildtrackSession = {
+                            email: sEmail,
+                            role: sRole,
+                            authorization: sAuthorization
+                        };
+
+                        oPassword.setValue("");
+
+                        MessageToast.show("Login successful");
+                        openDashboard(sRole);
+
+                    } catch (oError) {
+                        console.error(oError);
+                        MessageBox.error(
+                            "Unable to connect. Check CAP server."
+                        );
+                    }
+                }
+
+                // BUILD LOGIN PAGE
+
+                var oLoginPage = new Page("loginPage", {
+                    title: "BuildTrack",
+                    headerContent: [
+                        createThemeButton()
+                    ]
+                }).addStyleClass("btLoginPage");
+
+                oLoginPage.addContent(
+                    new sap.ui.core.HTML({
+                        content:
+                            '<div class="btLoginShell">' +
+                                '<section class="btLoginHero">' +
+                                    '<img src="./images/construction-login.png" ' +
+                                    'alt="Building under construction">' +
+                                    '<div class="btHeroCaption">' +
+                                        '<h2>Track every stage of construction.</h2>' +
+                                        '<p>Budgets, plans, and progress in one place.</p>' +
+                                    '</div>' +
+                                '</section>' +
+                                '<section class="btLoginRight">' +
+                                    '<div class="btLoginForm">' +
+                                        '<div class="btBrand">' +
+                                            '<span class="btBrandIcon">&#8962;</span>' +
+                                            '<span class="btBrandName">BuildTrack</span>' +
+                                        '</div>' +
+                                        '<div class="btLoginHeading">' +
+                                            'Sign in to BuildTrack' +
+                                        '</div>' +
+                                        '<div class="btLoginSubtitle">' +
+                                            'Construction cost estimation and project monitoring' +
+                                        '</div>' +
+                                        '<div class="btFieldLabel">Work email</div>' +
+                                        '<div id="btEmailSlot"></div>' +
+                                        '<div class="btFieldLabel">Password</div>' +
+                                        '<div id="btPasswordSlot"></div>' +
+                                        '<div id="btButtonSlot"></div>' +
+                                        '<div class="btLoginHelper">' +
+                                            'Sign in with your assigned account.' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</section>' +
+                            '</div>'
+                    })
+                );
+
+                oApp.addPage(oLoginPage);
+                oApp.placeAt("content");
+
+                // Mount SAPUI5 controls after HTML renders
+                oLoginPage.addEventDelegate({
+                    onAfterRendering: function () {
+                        if (document.getElementById("btEmailSlot")) {
+                            oEmail.placeAt("btEmailSlot");
+                        }
+
+                        if (document.getElementById("btPasswordSlot")) {
+                            oPassword.placeAt("btPasswordSlot");
+                        }
+
+                        if (document.getElementById("btButtonSlot")) {
+                            new Button({
+                                text: "Sign in",
+                                type: "Emphasized",
+                                width: "100%",
+                                press: login
+                            }).placeAt("btButtonSlot");
+                        }
+                    }
+                });
+
+            });
+        });
+    </script>
+</head>
+
+<body class="sapUiBody" id="content">
+</body>
+</html>

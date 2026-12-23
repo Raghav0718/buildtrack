@@ -1,0 +1,50 @@
+{
+  "name": "buildtrack",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/buildtrack.sqlite"
+        }
+      }
+    },
+    "[development]": {
+      "requires": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "manager@example.com": {
+              "password": "manager123",
+              "roles": ["Manager"]
+            },
+            "staff1@example.com": {
+              "password": "staff123",
+              "roles": ["Staff"]
+            },
+            "staff2@example.com": {
+              "password": "staff123",
+              "roles": ["Staff"]
+            },
+            "unassigned@example.com": {
+              "password": "staff123",
+              "roles": ["Staff"]
+            }
+          }
+        }
+      }
+    }
+  }
+}
